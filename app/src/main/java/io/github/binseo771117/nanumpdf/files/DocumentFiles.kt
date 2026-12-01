@@ -42,9 +42,31 @@ object DocumentFiles {
     /** 되돌리기 스냅샷을 두는 폴더 */
     fun undoDir(context: Context): File = File(context.cacheDir, "undo").apply { mkdirs() }
 
+    /** 공유 창에 넘길 임시 사본 폴더. FileProvider가 이 폴더만 내준다(res/xml/file_paths.xml). */
+    private fun shareDir(context: Context) = File(context.cacheDir, "share").apply { mkdirs() }
+
+    /**
+     * 공유할 사본을 둘 경로. 받는 앱은 파일 이름을 그대로 보여 주므로 문서 이름([name])을 쓴다.
+     * 이전에 공유한 사본은 이때 지운다(받는 앱이 나중에 읽을 수 있어 공유 직후에는 지우지 않는다).
+     */
+    fun newShareFile(context: Context, name: String): File {
+        val dir = shareDir(context)
+        dir.listFiles()?.forEach { it.delete() }
+        return File(dir, shareFileName(name))
+    }
+
+    /** 파일 이름에 쓸 수 없는 글자를 바꾸고, 너무 길면 줄이고, 끝을 .pdf로 맞춘다. */
+    fun shareFileName(name: String): String {
+        val base = name.trim().removeSuffix(".pdf").removeSuffix(".PDF")
+            .map { if (it < ' ' || it in "/\\:*?\"<>|") '_' else it }
+            .joinToString("").trim().trimStart('.').take(100)
+        return (base.ifBlank { "document" }) + ".pdf"
+    }
+
     fun clearLeftovers(context: Context) {
         openDir(context).listFiles()?.forEach { it.delete() }
         context.cacheDir.listFiles { f -> f.name.startsWith("save-") }?.forEach { it.delete() }
         undoDir(context).listFiles()?.forEach { it.delete() }
+        shareDir(context).listFiles()?.forEach { it.delete() }
     }
 }

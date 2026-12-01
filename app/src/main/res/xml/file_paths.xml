@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 카메라 앱이 촬영한 사진을 쓸 수 있게 내주는 앱 캐시 폴더(스캔 전용) -->
+<!-- 카메라 앱이 촬영한 사진을 쓸 폴더(스캔)와, 공유 창에서 고른 앱이 읽을 PDF 사본 폴더(공유) -->
 <paths>
     <cache-path name="scan" path="scan/" />
+    <cache-path name="share" path="share/" />
 </paths>

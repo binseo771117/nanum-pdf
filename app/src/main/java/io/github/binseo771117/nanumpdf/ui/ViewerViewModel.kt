@@ -1,4 +1,4 @@
-// 열린 문서 상태(페이지 수·선택·편집·비밀번호)와 열기/이미지→PDF/페이지 편집/붙이기/추출/압축/저장 동작을 관리하는 ViewModel
+// 열린 문서 상태(페이지 수·선택·편집·비밀번호)와 열기/이미지→PDF/페이지 편집/붙이기/추출/압축/저장/공유 동작을 관리하는 ViewModel
 package io.github.binseo771117.nanumpdf.ui
 
 import android.app.Application
@@ -66,6 +66,8 @@ data class ViewerUiState(
     val undoLabel: String? = null,
     /** 기존 쪽에 글자 층을 넣는 중이면 (끝난 쪽, 전체 쪽) */
     val ocrProgress: Pair<Int, Int>? = null,
+    /** 공유 창에 넘길 준비가 끝난 사본. 화면이 공유 창을 띄운 뒤 [ViewerViewModel.consumeShare]로 비운다. */
+    val shareFile: File? = null,
 ) {
     val isOpen: Boolean get() = fileName != null
 }
@@ -411,6 +413,27 @@ class ViewerViewModel(application: Application) : AndroidViewModel(application) 
             DocumentFiles.discard(temp)
         }
     }
+
+    /**
+     * 지금 화면의 문서(저장하지 않은 편집 포함)를 공유용 사본으로 저장한다. 비밀번호는 저장할 때와 같은 정책을 따른다.
+     * 공유는 저장이 아니라서 "저장 안 한 편집" 표시와 원본은 그대로 둔다.
+     */
+    fun share() {
+        val current = editor ?: return
+        launchExclusive {
+            try {
+                val file = withContext(Dispatchers.IO) {
+                    DocumentFiles.newShareFile(app, _state.value.fileName ?: "document.pdf")
+                }
+                current.saveTo(file, _state.value.saveSecurity)
+                _state.update { it.copy(shareFile = file) }
+            } catch (e: Exception) {
+                _state.update { it.copy(message = "공유할 파일을 만들지 못했어요.") }
+            }
+        }
+    }
+
+    fun consumeShare() = _state.update { it.copy(shareFile = null) }
 
     fun suggestedSaveName(): String =
         if (_state.value.isNewDocument) "${baseName()}.pdf" else "${baseName()}_편집.pdf"

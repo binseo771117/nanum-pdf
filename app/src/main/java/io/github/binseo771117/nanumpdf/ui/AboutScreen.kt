@@ -89,7 +89,7 @@ fun AboutScreen(onClose: () -> Unit) {
                 Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
                     Text("나눔 PDF $version", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "인터넷 권한이 없는 앱이에요. 문서·사진·서명은 모두 기기 안에서만 처리하고 밖으로 보내지 않아요.",
+                        "인터넷 권한이 없는 앱이에요. 문서·사진·서명은 모두 기기 안에서만 처리하고, 앱이 스스로 밖으로 보내지 않아요. 공유 버튼을 누를 때만 직접 고른 앱으로 전달돼요.",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(top = 8.dp),
                     )

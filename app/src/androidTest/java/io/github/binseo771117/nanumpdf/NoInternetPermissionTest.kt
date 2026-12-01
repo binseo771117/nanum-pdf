@@ -1,4 +1,4 @@
-// "문서를 기기 밖으로 보내지 않는다"를 보장하기 위해 설치된 앱에 INTERNET 권한이 없는지 검증
+// "앱이 스스로 문서를 기기 밖으로 보내지 않는다"를 보장하기 위해 설치된 앱에 INTERNET 권한이 없는지 검증
 package io.github.binseo771117.nanumpdf
 
 import android.Manifest

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 앱 매니페스트. INTERNET 권한을 의도적으로 넣지 않는다(문서를 기기 밖으로 보내지 않음). -->
+<!-- 앱 매니페스트. INTERNET 권한을 의도적으로 넣지 않는다(앱이 스스로 문서를 기기 밖으로 보내지 않음. 공유는 사용자가 고른 앱에 파일을 넘기는 것). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
@@ -26,9 +26,15 @@
                 <data android:scheme="content" />
                 <data android:mimeType="application/pdf" />
             </intent-filter>
+            <!-- 다른 앱의 공유 메뉴에서 PDF 받기. Uri는 EXTRA_STREAM에 있어 scheme으로 거를 수 없고, 코드에서 content만 받는다. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
         </activity>
 
-        <!-- 시스템 카메라 앱에 촬영 결과를 쓸 파일 Uri를 내준다. CAMERA 권한은 필요 없다. -->
+        <!-- 시스템 카메라 앱에 촬영 결과를 쓸 파일 Uri를, 공유 창에서 고른 앱에 공유할 PDF 사본 Uri를 내준다. CAMERA 권한은 필요 없다. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

@@ -1,4 +1,4 @@
-// 앱 화면 전환(뷰어 ↔ 스캔)과 시작 화면, 페이지 뷰어(다중 선택·회전·이동·삭제·추출·붙이기·저장), 더 보기 메뉴(스캔·이미지→PDF·압축·비밀번호)를 그리는 Compose UI
+// 앱 화면 전환(뷰어 ↔ 스캔)과 시작 화면, 페이지 뷰어(다중 선택·회전·이동·삭제·추출·붙이기·저장·공유), 더 보기 메뉴(스캔·이미지→PDF·압축·비밀번호)를 그리는 Compose UI
 package io.github.binseo771117.nanumpdf.ui
 
 import android.graphics.Bitmap
@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
@@ -82,6 +83,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.binseo771117.nanumpdf.files.SharePdf
 import io.github.binseo771117.nanumpdf.pdf.SaveSecurity
 
 /** 화면 폭이 커도 페이지 비트맵이 메모리를 과하게 쓰지 않도록 렌더 폭을 제한한다. */
@@ -204,6 +206,14 @@ private fun ViewerScreen(viewModel: ViewerViewModel, onStartScan: () -> Unit, on
         }
     }
 
+    val context = LocalContext.current
+    LaunchedEffect(state.shareFile) {
+        state.shareFile?.let {
+            context.startActivity(SharePdf.chooser(context, it))
+            viewModel.consumeShare()
+        }
+    }
+
     state.annotate?.let { annotate ->
         AnnotateScreen(
             state = annotate,
@@ -257,6 +267,9 @@ private fun ViewerScreen(viewModel: ViewerViewModel, onStartScan: () -> Unit, on
                         }
                         IconButton(onClick = { saveLauncher.launch(viewModel.suggestedSaveName()) }) {
                             Icon(Icons.Filled.Save, contentDescription = "새 파일로 저장")
+                        }
+                        IconButton(onClick = viewModel::share) {
+                            Icon(Icons.Filled.Share, contentDescription = "공유")
                         }
                     }
                     IconButton(onClick = { guarded(openPdf) }) {
@@ -430,7 +443,7 @@ private fun EmptyState(onOpen: () -> Unit, onPickImages: () -> Unit, onStartScan
         OutlinedButton(onClick = onPickImages) { Text("이미지로 PDF 만들기") }
         Spacer(Modifier.height(24.dp))
         Text(
-            "이 앱은 인터넷 권한이 없습니다. 모든 작업은 기기 안에서 처리되고 문서는 밖으로 나가지 않습니다.",
+            "이 앱은 인터넷 권한이 없습니다. 모든 작업은 기기 안에서 처리되고, 문서는 직접 공유할 때만 고른 앱으로 전달됩니다.",
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

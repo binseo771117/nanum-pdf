@@ -112,3 +112,4 @@
 - **앱 이름 "나눔 PDF" 확정(2026-12-01).** "완전 무료 PDF"는 Play 메타데이터 정책(제목에 "무료"·"광고 없음" 금지) 때문에 뺐다. MyPDF는 Play에 같은 이름이 여럿, YourPDF는 같은 콘셉트의 웹 도구가 있다. "나눔 PDF"는 Play(한국·미국)와 웹 검색에서 겹치는 앱이 없었다. 네이버 나눔 글꼴과 연상될 수 있어 KIPRIS 상표 확인을 사용자에게 권했다. 패키지 이름은 아직 그대로.
 - **소스 공개 확정(2026-12-01).** 비공개를 검토했지만 MuPDF가 AGPL이라 공개를 유지한다. GitHub 공개 저장소에 올리고, 사용자가 새 계정을 만들었다. 올리기 전에 사용자에게 확인한다.
 - **패키지 이름 확정과 새 기록(2026-12-01 사용자 결정).** 가칭 패키지 이름을 버리고 `io.github.binseo771117.nanumpdf`로 바꿨다(ocrbench 도구도 `io.github.binseo771117.ocrbench`), GitHub에는 최종 상태를 첫 커밋 하나로 만든 새 기록을 올린다. 지금까지의 42개 커밋은 이 PC에만 백업 브랜치로 남기고 올리지 않는다. 작성자는 새 계정의 noreply 주소로 한다.
+- **GitHub 공개(2026-12-01).** https://github.com/binseo771117/nanum-pdf 에 `main` 하나를 올렸다. 이 PC에는 옛 계정 git 인증이 저장돼 있어서, 이 저장소만 `credential.https://github.com.helper`를 `gh auth git-credential`로 두고 원격 주소에 사용자 이름을 넣었다. 올리려면 gh의 사용 중 계정이 binseo771117이어야 한다. 옛 기록은 로컬 `backup/original-history`에만 있다.

@@ -66,7 +66,7 @@
 - [x] 앱 이름 "나눔 PDF" 확정, 앱 화면 3곳 변경 (2026-12-01)
 - [x] 소스 공개 위치: GitHub 공개 저장소 (2026-12-01, 사용자가 새 계정 생성)
 - [x] README, 앱 정보 화면에 저장소 주소(SOURCE_URL)와 테스트 (82개 통과)
-- [ ] GitHub에 올리기: 첫 커밋 하나짜리 새 기록, 작성자 새 계정 noreply, 올리기 전 사용자 확인
+- [x] GitHub에 올리기: https://github.com/binseo771117/nanum-pdf (공개, 첫 커밋 하나짜리 새 기록, 2026-12-01 사용자 확인 후)
 - [x] applicationId를 io.github.binseo771117.nanumpdf로 변경 (2026-12-01)
 
 ## 알려진 한계 (다음에 처리)

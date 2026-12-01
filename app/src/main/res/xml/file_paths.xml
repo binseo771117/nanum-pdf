@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 카메라 앱이 촬영한 사진을 쓸 수 있게 내주는 앱 캐시 폴더(스캔 전용) -->
+<paths>
+    <cache-path name="scan" path="scan/" />
+</paths>

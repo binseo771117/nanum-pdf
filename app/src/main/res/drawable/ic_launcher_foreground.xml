@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 런처 아이콘 전경: 문서 한 장과 "기기 안에서 안전하게"를 뜻하는 체크 방패 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 문서+방패 묶음의 중심(58,56)을 캔버스 중심(54,54)으로 옮긴다 -->
+    <group
+        android:translateX="-4"
+        android:translateY="-2">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M35,33a4,4 0,0 1,4 -4H58L67,38V73a4,4 0,0 1,-4 4H39a4,4 0,0 1,-4 -4Z" />
+        <path
+            android:fillColor="#FFB5EDE6"
+            android:pathData="M58,29V35a3,3 0,0 0,3 3H67Z" />
+        <path
+            android:fillColor="#FF5FC9BC"
+            android:pathData="M42.8,44H59.2a1.8,1.8 0,0 1,0 3.6H42.8a1.8,1.8 0,0 1,0 -3.6Z M42.8,51H59.2a1.8,1.8 0,0 1,0 3.6H42.8a1.8,1.8 0,0 1,0 -3.6Z M42.8,58H51.2a1.8,1.8 0,0 1,0 3.6H42.8a1.8,1.8 0,0 1,0 -3.6Z" />
+        <path
+            android:fillColor="#FFF59E0B"
+            android:pathData="M69,55L80,59V66C80,73.5 75.5,79.5 69,82C62.5,79.5 58,73.5 58,66V59Z"
+            android:strokeColor="#FF0F6E72"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3" />
+        <path
+            android:pathData="M63.5,68.5L67.5,72.5L74.5,64.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3" />
+    </group>
+</vector>
